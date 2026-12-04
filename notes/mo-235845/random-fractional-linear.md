@@ -1,0 +1,15 @@
+DONE: A random generator with explicit coefficient cost and an exact output isolating disk for MO 235845. This extends the posted rational-translation target to rational fractional-linear maps. Input model for the complexity claim: a primitive integer irreducible polynomial P of degree n>=1 and coefficient bit length <=H, a rational complex center z and positive rational radius R isolating alpha. Use the monic associate whenever a monic minimal polynomial is required.
+
+Choose integers a,b,c,d of bit length <=B with delta=ad-bc nonzero and K=|cz+d|^2-c^2 R^2 positive (the pole is outside the closed disk). Set F(t)=(at+b)/(ct+d). For beta=F(alpha), output the monic associate of
+  Q(Y)=(a-cY)^n P((dY-b)/(a-cY)).
+The inverse rational map gives Q(beta)=0 and the fields generated over the rationals by beta and alpha are equal. The displayed polynomial is nonzero by invertibility of substitution in the rational function field and has degree at most n. The field-degree equality forces degree exactly n and proves minimality after normalization.
+
+Use output center and radius
+  z'=((az+b) conjugate(cz+d)-ac R^2)/K,   R'=|delta| R/K.
+Indeed substitute the inverse into |t-z|<R, clear its denominator, and complete the square. The resulting inequality is |Y-z'|<R'; a point with zero inverse denominator cannot satisfy the cleared strict inequality. Thus F maps the input disk bijectively to this disk. Conjugation over Q transports the roots of P to the roots of Q, so the output disk isolates beta. Its coordinates are rational. There is no numerical root-separation step.
+
+For an explicitly uniform finite distribution, fix one such F (identity is always available), then add an integer t drawn using h fair bits, 0<=t<2^h. Translate Q and z' by the corresponding root shift. All 2^h monic output polynomials are distinct: their next-to-leading coefficients are Q_monic[n-1]-nt. This specifies exactly what is being sampled. For a non-affine choice use F(x)=1/(x-m) with integer m>Re(z)+R. Incorporate the final shift into the matrix before expansion and measure B for the resulting matrix.
+
+Bit cost: put L=dY-b and D=a-cY. Precompute D^j by multiplication by a linear polynomial, then descend from V=P_n with V <- L V + P_i D^(n-i), i=n-1,...,0. This takes O(n^2) scalar integer operations. The coefficient 1-norm bound for a product of j of these linear factors is at most 2^(j(B+1)); summing at most n+1 terms bounds all intermediate bit lengths by W=O(H+n(B+1)+log(n+1)). Thus O(n^2 M(W)) bit operations suffice for the integer polynomial when M is integer multiplication cost. A shared leading-coefficient denominator represents the monic output. The disk formulas use a constant number of rational operations on the input disk and matrix.
+
+Example: P=X^2-2, z=3/2, R=1/4, F(x)=2+1/(x-3). Exact expansion gives 7Y^2-22Y+17, center 46/35, radius 4/35. Credit @marcusbuffett for the formalization and the contributors to pending PRs #184808 and #184832 for the translation target. This is an algorithmic research note, without a competing proof submission.
